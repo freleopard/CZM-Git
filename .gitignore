@@ -1,0 +1,25 @@
+# 1. 忽略所有的结果文件夹（只要名字里带 Result 就不传）
+*Result*/
+*ABAQUS*/
+*Old*/
+*Done*/
+*需要重新修改的两组*/
+*0_MAT*/
+*0_Test*/
+
+# 2. 忽略 Python 缓存文件和虚拟环境
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 3. 忽略特定的大数据文件（按需添加，比如 npz, csv, pth 等）
+*.npz
+*.pth
+*.h5
+*.csv
+
+
+
+.vscode/
+*.pptx

@@ -1,0 +1,34 @@
+作品集图表目录（git 跟踪）。清单与引用见根目录 README.md §3/§4/§8；
+matplotlib 自绘图可复跑：仓库根 .make_figures.py。
+
+【模型整体图】（§3.1~3.2，试件全貌/受力布局）
+- fig-mesh-dcb-overview.png   LC2-AL-DCB 整体网格：叠层分区 + 加载耦合区 + 预制缺口
+- fig-mises-enf-overview.png  LC2-AL-ENF 三点弯 Mises 云图：支点/加载点/裂尖布局
+
+【模型细节图】（§3.3~3.5，裂尖/损伤前沿特写）
+- fig-mesh-enf-tip.png        ENF 裂尖分区网格特写：粘接段/放松段/贴合裂缝段 + 1:5 细化对比
+- fig-vcct-enrrt.png          VCCT 裂尖 G 场 ENRRT11/12 云图（满载帧；DBSF 未请求、
+                              单元 STATUS 对表面 debond 恒为 1，均不取图）
+- fig-czm-csdmg.png           CZM 内聚损伤 CSDMG 云图特写（峰值后帧，损伤前沿；本模型为
+                              表面内聚接触，无内聚单元，SDEG 不存在）
+
+【本构示意】（§3.6，matplotlib 自绘）
+- fig-constitutive.png        双线性内聚本构：δ0=T/K 起裂、δf=2Gc/T 失效、面积=Gc
+                              （LC2 标定值：DCB Tn=8.792/Gc=0.601，ENF Ts=36.6/Gc=1.118）
+
+【结果曲线】（§4.2，从 1_Code_Extract_Result/Curve/ 复制，共 5 张）
+- fig-curve-LC2-AL-DCB.png / fig-curve-LC2-AL-ENF.png
+- fig-curve-LC2-ALB-DCB.png / fig-curve-LC2-ALB-ENF.png
+- fig-curve-LC3-SIPI-DCB.png
+
+【结果文件与过程记录】（§4.3）
+- fig-delivery-summary.png    交付状态一览（结果汇总.csv / 导出清单.csv）
+- fig-iter-LC2-ALB-DCB.png    CZM 割线迭代 10 轮收敛轨迹 + Tn/Gc 演化（自绘，源 迭代记录/*.csv）
+- fig-iter-LC2-ALB-ENF.png    CZM Gc 能量反演 2 轮命中（自绘，源 迭代记录/*.csv）
+- fig-vcct-g-history.png      VCCT 裂尖 GII 随力控加载升至 Gc（自绘，源 *_extract_g.csv；
+                              灰虚线为手工闭合积分校核，GI 近零）
+- fig-batch-record.png        批次清单 + 发布状态（工件 sha256 校验）
+- fig-solver-log.png          CZM 迭代记录文件夹 / 收敛轮 .sta-.msg 求解现场截图
+
+CZM 迭代记录文件夹：1_Code_Cal_Result/CZM/迭代记录/（每工况一份逐轮 CSV）。
+LC1-CFRP 组已于 2026-11-26 退出结果集，不设图表占位。
